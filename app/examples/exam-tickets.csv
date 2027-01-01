@@ -1,0 +1,5 @@
+id,venue,address,gate,qr
+BLR-101,DPS East,"Sulikunte, Dommasandra Post",Main entrance,"geo:12.884109,77.725586"
+BLR-102,DPS South,"Bikaspura Main Road, Konanakunte",South entrance,"geo:12.893769,77.563782"
+BLR-103,DPS North,"Sathnur Village, Bagalur Post",North entrance,"geo:13.117757,77.641655"
+BLR-104,DPS Electronic City,"Bettadasanapura, Begur Hobli",Visitor entrance,"geo:12.846870,77.629396"

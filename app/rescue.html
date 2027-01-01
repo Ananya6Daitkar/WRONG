@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WrongGate · One QR, two gates</title><link rel="stylesheet" href="rescue.css"></head>
+<body>
+<header><div class="wrap nav"><strong class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#244ddb"/><path d="M20 33C17 29 9 22 9 16.5a11 11 0 0 1 22 0C31 22 23 29 20 33Z" fill="white"/><path d="m15 16 3.3 3.5 7-7" fill="none" stroke="#244ddb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>WrongGate</strong>
+<nav><button id="labTab" aria-pressed="true">Try the demo</button><button id="storyTab" aria-pressed="false">Judging brief</button></nav><span class="tag" id="badge">Synthetic pilot</span></div></header>
+<main class="wrap">
+<section id="lab">
+<div class="hero"><div><p class="eyebrow">Westbridge Exams &nbsp; / &nbsp; Directions only</p><h1>One QR. Two gates.</h1><p id="context">The morning session moved. Both sessions carry the same directions code.</p></div>
+<label for="mode">Test a change<select id="mode">
+<option value="session">Morning moves east</option><option value="zone">Only Amber moves east</option><option value="ambiguous">One ticket breaks the rule</option><option value="all">Both sessions move</option><option value="static">Fixed map pin</option><option value="incomplete">Missing ticket</option>
+</select></label></div>
+<div class="grid">
+<section class="pane"><div class="sectionhead"><h2>Compare the changes</h2><small>100 issued slips</small></div>
+<div id="comparison"></div>
+<div id="analysis" aria-live="polite"></div>
+<div class="buttons"><button id="switch" class="primary">Test WrongGate</button><button id="export">Save report</button></div>
+</section>
+<section class="pane preview"><div class="sectionhead"><h2>Try a visitor’s view</h2><small id="ref">Link B</small></div>
+<div id="visitor"></div><p class="fine">This local simulation never changes a live link. The sample QR uses a reserved .invalid address.</p></section></div>
+<section class="pane routes"><div class="sectionhead"><h2>What happens to each group?</h2><small id="ruleCaption"></small></div><div id="groups"></div>
+<div class="buttons" id="service"><button id="live">Check via Produck</button><a href="audit.html">Open original audit</a><span id="apiStatus" role="status">Needs a configured server. No messages are sent.</span></div></section>
+</section>
+<article id="brief" hidden><p class="eyebrow">Quackathon &nbsp; / &nbsp; Decision brief &nbsp; / &nbsp; 31 Dec 2026</p>
+<h1>Fix the link without breaking the other tickets.</h1>
+<p class="intro">WrongGate rehearses a venue change against directions already issued. It finds the simplest rule that works for every verified slip sharing a link, or shows why a human has to intervene.</p>
+<p><strong>Buyer</strong> &nbsp; The operations lead at a university or testing vendor who controls the directions page and has an issuance record. Start with a morning exam moving to another entrance while the afternoon stays put. Keep admission codes, identity checks and entry decisions entirely separate.</p>
+<h2>Why this problem is credible</h2>
+<p>India’s <a href="https://nta.ac.in/Download/Notice/Notice_20261107190824.pdf#page=10">National Testing Agency</a> explicitly asks centres to pinpoint the entrance. Its <a href="https://nta.ac.in/">notices</a> include a Prayagraj venue change for the June 2026 NEET re-examination. In England, <a href="https://www.sath.nhs.uk/news/improving-communication-patients/">Shrewsbury and Telford Hospital NHS Trust</a> described patients arriving at the wrong hospital. These show the cost of unclear directions. They do not establish how frequently shared QR conflicts occur. Validate that with an organizer before projecting demand.</p>
+<h2>Five capabilities that work together</h2>
+<ol>
+<li><strong>Find shared destinations across printed slips.</strong> Match the actual instructions to a separate issuance list. The example contains 100 rendered slips and three distinct QR payloads. In production, register each controlled destination and its aliases. Unknown ownership means review.</li>
+<li><strong>Show who a change would hurt.</strong> Compare existing and proposed directions for every ticket in the affected link group. Display two slips that share a code but need different gates. A count alone hides the cause.</li>
+<li><strong>Generate the smallest permitted question.</strong> Route directly if everyone agrees. Otherwise, test a small list of stable, non-identifying printed details. Pick the first field for which every answer maps to exactly one gate. Give the visitor an “Unsure” option. The rule is minimal within a zero- or one-question policy.</li>
+<li><strong>Prove when a correction is impossible under that policy.</strong> Show two slips with identical public fields that need different gates. Hold the shared link. Fixed map coordinates and stale printed gate names require an approved reissue or a separate notice.</li>
+<li><strong>Replay the visitor’s choices before release.</strong> Use only the printed answer to obtain a destination. Compare the result with the approved gate. Record regressions, coverage and unresolved slips. Recheck the approval revision, and require operator sign-off before any real change.</li>
+</ol>
+<p><strong>What is hard to copy?</strong> The question itself is simple. The stronger asset would be a verified history of which ticket versions share which route, a tested set of acceptable printed fields for each template, and a growing set of real failure cases. The prototype demonstrates the method. It has no exclusive dataset or proven competitive moat today.</p>
+<h2>What competitors and past winners change</h2>
+<div class="scroll"><table><thead><tr><th>Existing capability</th><th>Where WrongGate can add value</th></tr></thead><tbody>
+<tr><td><a href="https://bitly.com/pages/features/dynamic-routing/">Bitly</a> and <a href="https://qrtiger.helpscoutdocs.com/article/77-create-smart-qr-code-different-urls">QR TIGER</a></td><td>Conditional routing already exists. Scan time says little about a future assigned session. Test the organizer’s proposed rules against issued slips.</td></tr>
+<tr><td><a href="https://developers.google.com/wallet/tickets/events/overview/how-classes-objects-work">Google Wallet</a> and <a href="https://help.tickettailor.com/en/articles/950981-how-to-resend-a-ticket">Ticket Tailor</a></td><td>Pass updates and resends are built in. A printout may survive an update. Test whether its original directions link can still serve the right destination.</td></tr>
+<tr><td><a href="https://help.globalvision.co/verify/step-2-preparing-files">GlobalVision</a></td><td>Document and QR inspection is established. Check the consequence of a future shared-link change across recipients.</td></tr>
+<tr><td><a href="https://qrdaddy.org/blog/qr-code-for-museum-group-arrival-instructions/">A hand-built landing page</a></td><td>A careful organizer can build the same two buttons. The value to test is fewer overlooked conflicts and less operator work when assignments change.</td></tr>
+</tbody></table></div>
+<p>Comparable competitions provide design precedents. I could not verify a past winner under this exact Produck rubric. <a href="https://gradio.app/mcp-birthday-winners">Cite-Before-Act MCP</a> won Best Overall in the Anthropic Building MCP track. Show the evidence that blocks a risky change. <a href="https://www.descope.com/blog/post/global-mcp-hackathon-winners">FutureCommit</a> won its Descope track with linked services for a concrete workflow. Make the second service depend on the first. <a href="https://claude.com/resources/articles/meet-the-winners-of-built-with-opus-4-7-claude-code-hackathon">Medkit</a> won Anthropic’s Opus 4.7 hackathon with an interactive simulation and grading. Let a judge try to break the plan and see the result immediately.</p>
+<p>The approach builds on established ideas in <a href="https://www.sciencedirect.com/science/article/abs/pii/S0020025509003661">attribute selection</a> and <a href="https://batfish.readthedocs.io/en/latest/notebooks/differentialQuestions.html">before-and-after validation</a>. The proposed contribution is applying them to the instructions people already carry.</p>
+<h2>What the tests actually show</h2>
+<div class="scroll"><table><thead><tr><th>Simulation on 100 slips</th><th>Correct</th><th>Wrong</th><th>Held</th><th>New errors</th></tr></thead><tbody>
+<tr><td>Leave links alone</td><td>30</td><td>60</td><td>10</td><td>0</td></tr>
+<tr><td>Redirect both editable groups east</td><td>60</td><td>30</td><td>10</td><td>30</td></tr>
+<tr><td>Verified direct and session rules</td><td>90</td><td>0</td><td>10</td><td>0</td></tr>
+</tbody></table></div>
+<p>Group A contains 40 eastbound slips. Group B contains 20 eastbound and 30 northbound slips. Group C lacks approved assignments. These are new synthetic fixtures. The 100 printed PDF pages were rendered and their QR codes decoded in a separate integration test. The interactive preview uses the corresponding structured records. No external redirects were changed. All visitors are assumed to choose their correct printed value.</p>
+<p>Across all 256 assignments of two gates to eight synthetic slips, two required no question, four allowed a single question and 250 required review under the two-field policy. All decisions agreed with an independent list of feasible assignments. A 10,000-row repetition tested structured replay only. The original 99% figure concerned a selected subset of a different simulation. It is not a speed measurement for this planner.</p>
+<p><strong>Failure to measure next</strong> &nbsp; The visitor can select the wrong answer. Test a careful manually authored session page against WrongGate using the same hidden manifest changes. Measure a timed operator task, newly wrong routes, unresolved cases and visitor answer errors. If the manual approach matches accuracy and effort, do not claim an automation advantage.</p>
+<h2>How the agent makes a decision</h2>
+<p>The server uses Produck’s hosted <code>search</code> and <code>execute</code> to find a read-only <a href="https://developers.notion.com/reference/retrieve-a-page">Notion approval</a>. Its commit pins a <a href="https://docs.github.com/en/rest/repos/contents">GitHub inventory</a>. After reading the inventory, it rereads the approval and checks for drift. The local planner reconciles IDs, groups by link, tests printed fields and replays the proposed answers. The output is a reviewable JSON plan. No external writes, personal data, LLM decision or unverified map lookup are needed.</p>
+<p><strong>Current boundary</strong> &nbsp; The hosted path has passed mocked tests only. The pilot accepts one locked synthetic inventory. It does not read real issuers’ logs, control a production redirect, validate entry or prove receipt. A live approval can change again after a read. Any future publisher must check the approved version at write time.</p>
+<h2>Score it before submitting</h2>
+<p>My weights reflect the three criteria on slide 6 of the <a href="https://docs.google.com/presentation/d/1JPnsuIYll1pH-rzAdXuuXXalgQFuGVZf1ddrrQMbFmM/htmlpresent">December 30 kickoff</a>. The slide gives no weights. These are readiness estimates with no prediction of placement. The baseline includes the earlier audit and separate recall simulation.</p>
+<div class="scroll"><table><thead><tr><th>Criterion</th><th>Max</th><th>Earlier</th><th>Now</th><th>Goal</th></tr></thead><tbody>
+<tr><td>Working product</td><td>40</td><td>25</td><td>33</td><td>38</td></tr>
+<tr><td>Produck workflow</td><td>35</td><td>7</td><td>13</td><td>34</td></tr>
+<tr><td>Reliability</td><td>25</td><td>13</td><td>19</td><td>23</td></tr>
+<tr><td>Total</td><td>100</td><td>45</td><td>65</td><td>95</td></tr>
+</tbody></table></div>
+<p>Product points cover problem fit, usable input, completed output and independent use, each out of 10. Earlier 8/7/6/4 and now 9/9/9/6. Produck reserves 15 for relevant workflow design and mocked integration, plus 20 for authenticated, reproducible runs. Both builds earn zero live points. Reliability covers authorization, retry handling, input completeness, replay and recovery on live services, each out of 5. Earlier 4/4/3/2/0 and now 5/4/5/5/0.</p>
+<h2>Build order and proof for 95</h2>
+<ol><li><strong>First 2 hours</strong> &nbsp; Confirm the hosted catalog, route schemas and account access. Run a real approval-to-inventory check before polishing the UI. If a route is unavailable, preserve the local demonstration and disclose the missing evidence.</li>
+<li><strong>Next 3 hours</strong> &nbsp; Record redacted traces for two distinct move lists, a denied approval, changed version and recovery. Show a rate-limit test in a controlled test harness. Keep live and injected evidence visibly distinct.</li>
+<li><strong>Next 2 hours</strong> &nbsp; Have an organizer or independent tester change a fixture without coaching. Compare it with a careful manual rule. Collect actual counts and completion times. Use only synthetic directions.</li>
+<li><strong>Last 2 hours plus buffer</strong> &nbsp; Run from a fresh checkout, publish only the sanitized project when authorized, record a video under three minutes and prepare a short write-up. Leave time for upload. The updated kickoff lists January 1, 2027 at 8 PM IST. The older <a href="https://hack.produck.dev/quack">landing page</a> still describes a 24-hour round and workflow replay. Preserve authentic build traces and compare cold versus replay runs if the portal asks. Check Discord for amendments.</li></ol>
+<h2>Demo in 110 seconds</h2>
+<p><strong>0–20s</strong> &nbsp; Show B-001 and B-021. Their code is identical. Both can scan at breakfast. Ask the judge to move the morning group.</p>
+<p><strong>20–45s</strong> &nbsp; Show the 30 new errors. Press Test WrongGate. Pick Morning and Afternoon on their respective slips. Show one code producing different verified directions.</p>
+<p><strong>45–70s</strong> &nbsp; Choose “One ticket breaks the rule”. Compare B-001 and B-003. Both read Morning and Amber, yet one requires North. The planner withdraws the rule and holds the group.</p>
+<p><strong>70–110s</strong> &nbsp; Show the real Produck trace if verified, then a changed approval and a recovery. End on the result and unresolved count. If the trace is simulated, label it explicitly.</p>
+<h2>A business test worth running</h2>
+<p>Offer one paid pre-event check to a testing vendor managing repeated sessions. Use a per-event fee first. An API or annual contract can follow if organizers repeat the workflow. Measure staff minutes spent reconciling changes, verified reissue costs, extra visitor steps and unresolved tickets. Price against observed savings. No customer adoption or willingness to pay has been established.</p>
+<p>Expand to stadium entrances, move-in dates and visitor bookings where the organizer owns the link. Add translated labels and accessible choices before expanding. Keep verified offline directions and staff assistance available. With a complete reverse index, evaluate all users of an affected destination. For <em>n</em> records and <em>k</em> approved fields the policy scan costs O(nk), with no per-person API requests. Incomplete coverage blocks automatic plans.</p>
+</article>
+<footer>WrongGate &nbsp; / &nbsp; Quackathon 2026 &nbsp; · &nbsp; Research prototype &nbsp; · &nbsp; December 31, 2026</footer>
+</main><script type="module" src="rescue-ui.js"></script></body></html>

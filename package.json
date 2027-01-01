@@ -1,0 +1,27 @@
+{
+  "name": "wronggate",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.16"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/local.js",
+    "test": "node --test test/*.test.js",
+    "build": "node scripts/story.mjs && node scripts/build.js && node scripts/validate-artifact.mjs",
+    "story": "node scripts/story.mjs"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "framer-motion": "^12.24.0",
+    "@fontsource-variable/inter-tight": "^5.2.6",
+    "@fontsource/ibm-plex-mono": "^5.2.6",
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1",
+    "tailwindcss": "^4.1.0"
+  }
+}

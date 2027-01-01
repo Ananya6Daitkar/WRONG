@@ -1,0 +1,58 @@
+{
+  "slips": 100,
+  "uniqueCodes": 3,
+  "blocked": false,
+  "plans": {
+    "A": {
+      "kind": "direct",
+      "gate": "East"
+    },
+    "B": {
+      "kind": "ask",
+      "field": "session",
+      "choices": [
+        {
+          "label": "Morning",
+          "gate": "East"
+        },
+        {
+          "label": "Afternoon",
+          "gate": "North"
+        }
+      ],
+      "pair": [
+        "B-001",
+        "B-021"
+      ]
+    },
+    "C": {
+      "kind": "review",
+      "reason": "Missing approved gate",
+      "pair": []
+    }
+  },
+  "baseline": {
+    "right": 30,
+    "wrong": 60,
+    "held": 10,
+    "unknown": 0,
+    "regressions": 0,
+    "firstError": "A-001"
+  },
+  "blanket": {
+    "right": 60,
+    "wrong": 30,
+    "held": 10,
+    "unknown": 0,
+    "regressions": 30,
+    "firstError": "B-021"
+  },
+  "after": {
+    "right": 90,
+    "wrong": 0,
+    "held": 10,
+    "unknown": 0,
+    "regressions": 0,
+    "firstError": null
+  }
+}

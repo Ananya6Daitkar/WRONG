@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-12-31T11:27:54.410Z",
+  "source": "region",
+  "city": "Bengaluru",
+  "mode": "session",
+  "issued": 100,
+  "events": [
+    "MCP initialized · search and execute available",
+    "search · open-meteo-geocoding · GET /v1/search",
+    "execute · open-meteo-geocoding · HTTP 200",
+    "Resolved Bengaluru · IN · 12.972, 77.594",
+    "search · wikipedia · GET /page/summary/{title}",
+    "execute · wikipedia · HTTP 200",
+    "Wikipedia · 1 nearby reference points",
+    "search · graphhopper · GET /route",
+    "execute · graphhopper · HTTP 200",
+    "Walking estimate · East to North · 458 m per example trip",
+    "Replayed 100 synthetic tickets. No published changes."
+  ],
+  "walk": {
+    "from": "East",
+    "to": "North",
+    "metres": 458,
+    "seconds": 347,
+    "exposed": 30,
+    "personMinutes": 174
+  },
+  "bulk": {
+    "right": 60,
+    "wrong": 30,
+    "held": 10,
+    "unknown": 0,
+    "regressions": 30,
+    "firstError": "B-021"
+  },
+  "proposed": {
+    "right": 90,
+    "wrong": 0,
+    "held": 10,
+    "unknown": 0,
+    "regressions": 0,
+    "firstError": null
+  },
+  "notice": "Recorded live Produck calls. Illustrative points and synthetic tickets. The estimate models walking, not measured attendance."
+}

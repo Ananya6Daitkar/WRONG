@@ -1,0 +1,5 @@
+id,venue,address,gate,qr
+LON-101,Guy's Hospital,Great Maze Pond,Main reception,"geo:51.503300,-0.086600"
+LON-102,St Thomas' Hospital,Westminster Bridge Road,West entrance,"geo:51.498200,-0.118700"
+LON-103,University College Hospital,Euston Road,Reception A,"geo:51.524600,-0.135100"
+LON-104,Royal London Hospital,Whitechapel Road,Main reception,"geo:51.518600,-0.058100"

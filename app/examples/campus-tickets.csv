@@ -1,0 +1,5 @@
+id,venue,address,gate,qr
+SLO-101,University residences,Campus Way,East gate,"geo:35.300200,-120.654900"
+SLO-102,University residences,Campus Way,West gate,"geo:35.300800,-120.667900"
+SLO-103,Faculty housing,College Lane,Gate 3,"geo:35.296300,-120.664500"
+SLO-104,Student village,College Lane,Gate 4,"geo:35.299700,-120.657900"
